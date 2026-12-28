@@ -16,6 +16,10 @@
 .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .bar button{background:#141a21;color:#8b97a6;border:1px solid #2c3745;border-radius:14px;padding:5px 12px;font-size:12px}
 .bar button.on{background:rgba(245,201,107,.14);border-color:#f5c96b;color:#f5c96b;font-weight:600}
+.qbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;margin-bottom:12px}
+.qbar button{background:#1b232d;color:#8b97a6;border:1px solid #2c3745;border-radius:14px;padding:6px 12px;font-size:12px}
+.qbar button.on{background:rgba(245,201,107,.14);border-color:#f5c96b;color:#f5c96b;font-weight:600}
+#quizInfo{font-size:12px;color:#8b97a6;margin-left:auto}
 .card{background:#141a21;border:1px solid #232c36;border-radius:16px;padding:20px 18px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;background:rgba(245,201,107,.12);color:#f5c96b;border:1px solid rgba(245,201,107,.35);margin-right:8px}
 .caseNo{font-size:11px;color:#8b97a6;letter-spacing:1px;margin-bottom:6px}
@@ -86,7 +90,7 @@
   </div>
   <div class="bar" id="lawBar"></div>
   <div id="caseView"><div class="card" id="caseBox"></div></div>
-  <div id="quizView" class="hide"><div class="card" id="quizBox"></div></div>
+  <div id="quizView" class="hide"><div class="card qbar"><button id="btnSeq" class="on">顺序练题</button><button id="btnRand">🎲 随机抽 5 题</button><span id="quizInfo"></span></div><div class="card" id="quizBox"></div></div>
   <div id="cardView" class="hide"><div class="card"><div class="caseTitle">📜 法条卡</div><div class="q">点一张翻面，三法各挑了常用的。</div><div class="grid" id="flashGrid"></div></div></div>
   <div class="hint">法条依据《中华人民共和国民法典》《中华人民共和国刑法》《中华人民共和国宪法》，供学习参考，个案以专业意见为准。</div>
 </div>
@@ -146,6 +150,35 @@ var CASES = [
    a:'发帖人：宪法保障言论自由，谁也管不着。',b:'旁人：自由不是想干什么都行。',
    opts:[{t:'行使自由不得损害国家、社会、集体和他人合法权利',ok:true},{t:'言论自由绝对无边界',ok:false},{t:'只要不点名就无限自由',ok:false}],
    lawText:'《宪法》第 35 条保障言论等自由；第 51 条规定：公民在行使自由和权利的时候，不得损害国家的、社会的、集体的利益和其他公民的合法的自由和权利。',note:'第 35 条给自由，第 51 条给边界，两条要一起读。'}
+,
+  {law:'civil',no:'案号 014',title:'捡到手机，能不能自己留着？',fact:'你在食堂捡到一部手机，失主通过定位找来，你却觉得「谁捡到就是谁的」，不肯还。',
+   a:'失主：里面有证件和资料，请还给我。',b:'拾得人：我捡的，凭什么给你？',
+   opts:[{t:'应返还权利人，或送交公安等有关部门',ok:true},{t:'捡到就归自己所有',ok:false},{t:'要失主付一半价钱才还',ok:false}],
+   lawText:'《民法典》第 314 条：拾得遗失物，应当返还权利人；拾得人应当及时通知权利人领取，或者送交公安等有关部门。第 312 条规定权利人有权追回遗失物。',note:'拾得不是取得所有权，更不是「拾金索酬」的通行证。'},
+  {law:'civil',no:'案号 015',title:'被邻居家的狗咬伤了',fact:'邻居遛狗没牵绳，狗扑上来咬伤了你的小腿。邻居说「我家狗平时很乖，从不咬人」。',
+   a:'你：狗咬伤了我，该赔偿医药费。',b:'邻居：它第一次咬人，我不该赔吧？',
+   opts:[{t:'饲养人应承担侵权责任，除非证明受害人故意或重大过失',ok:true},{t:'第一次咬人一律免责',ok:false},{t:'必须证明狗主人有过错才赔',ok:false}],
+   lawText:'《民法典》第 1245 条：饲养的动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任；但是，能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。',note:'这条是无过错责任，狗「平时很乖」不是免责理由。'},
+  {law:'criminal',no:'案号 016',title:'往楼下扔了个空瓶子',fact:'有人从十几层往楼下扔空玻璃瓶，虽没砸到人，但落在人来人往的通道边，情节严重。',
+   a:'公诉方：高空抛物本身就是独立的罪。',b:'当事人：又没砸着人，能有什么事？',
+   opts:[{t:'情节严重时可构成高空抛物罪',ok:true},{t:'没砸到人一律不构成犯罪',ok:false},{t:'只能按民事纠纷处理',ok:false}],
+   lawText:'《刑法》第 291 条之二：从建筑物或者其他高空抛掷物品，情节严重的，处一年以下有期徒刑、拘役或者管制，并处或者单处罚金。',note:'不管有没有砸到人，情节严重就已经入刑；砸出后果还可能牵连其他罪。'},
+  {law:'criminal',no:'案号 017',title:'撬门到一半，自己收手了',fact:'某人半夜去撬邻居家门，撬开一条缝时突然反悔，主动收起工具离开，没造成任何损害。',
+   a:'公诉方：已经动手，算未遂。',b:'当事人：我自己停下的，没偷成也没伤人。',
+   opts:[{t:'属于犯罪中止，没有造成损害的应免除处罚',ok:true},{t:'只要动了手就一律是既遂',ok:false},{t:'中途停下仍按未遂从轻',ok:false}],
+   lawText:'《刑法》第 24 条：在犯罪过程中，自动放弃犯罪或者自动有效地防止犯罪结果发生的，是犯罪中止。对于中止犯，没有造成损害的，应当免除处罚；造成损害的，应当减轻处罚。',note:'「能达目的而不欲」是中止，「欲达目的而不能」才是未遂。'},
+  {law:'constitution',no:'案号 018',title:'满十八岁，能投票吗？',fact:'大一新生刚过十八岁生日，去问辅导员自己能不能参加人大代表选举，辅导员说「还得看有没有被依法剥夺政治权利」。',
+   a:'学生：成年了就该有选举权吧？',b:'老师：还要看法律规定的资格条件。',
+   opts:[{t:'年满十八周岁且未被依法剥夺政治权利即有选举权和被选举权',ok:true},{t:'必须满二十二周岁才有',ok:false},{t:'在校学生一律没有选举权',ok:false}],
+   lawText:'《宪法》第 34 条：中华人民共和国年满十八周岁的公民，不分民族、种族、性别、职业、家庭出身、宗教信仰、教育程度、财产状况、居住期限，都有选举权和被选举权；但是依照法律被剥夺政治权利的人除外。',note:'年龄是门槛，不分职业与学历；例外只有一个：依法被剥夺政治权利。'},
+  {law:'constitution',no:'案号 019',title:'实名举报学校乱收费',fact:'学生掌握了学校违规收费的证据，向主管部门实名举报；另有同学顺手编了一段不存在的丑闻一起发出去。',
+   a:'学生：举报违法违规是宪法给的权利。',b:'校方：造谣的那部分已经超出权利边界。',
+   opts:[{t:'可依法批评、检举，但不得捏造歪曲事实诬告陷害',ok:true},{t:'实名举报一律要担责',ok:false},{t:'只要是为了监督，编点也没关系',ok:false}],
+   lawText:'《宪法》第 41 条：公民对于任何国家机关和国家工作人员，有提出批评和建议的权利；对于其违法失职行为，有向有关国家机关提出申诉、控告或者检举的权利，但是不得捏造或者歪曲事实进行诬告陷害。',note:'监督权是实打实的权利，但事实得是真的。'},
+  {law:'constitution',no:'案号 020',title:'服兵役可以想不去就不去吗？',fact:'有同学被征集入伍，觉得「我不想打乱自己的规划」，打算直接不去报到。',
+   a:'本人：去不去是我个人的自由。',b:'征兵部门：依法服兵役是公民义务。',
+   opts:[{t:'依法服兵役和参加民兵组织是公民的光荣义务',ok:true},{t:'纯属个人自由，谁也管不着',ok:false},{t:'只有拿到户口本才算有这义务',ok:false}],
+   lawText:'《宪法》第 55 条：保卫祖国、抵抗侵略是中华人民共和国每一个公民的神圣职责。依照法律服兵役和参加民兵组织是中华人民共和国公民的光荣义务。',note:'权利可以放弃，法定义务不能随便挑着履行。'}
 ];
 var QUIZ = [
   {law:'civil',q:'普通民事诉讼时效期间是几年？',opts:['一年','二年','三年','二十年'],ans:2,exp:'《民法典》第 188 条：向人民法院请求保护民事权利的诉讼时效期间为三年。'},
@@ -166,6 +199,49 @@ var QUIZ = [
   {law:'constitution',q:'公民行使自由和权利时不得损害？',opts:['任何人的任何想法','国家、社会、集体利益和其他公民合法自由和权利','自己利益','一律不能表达'],ans:1,exp:'《宪法》第 51 条规定了权利行使的边界。'},
   {law:'constitution',q:'修改宪法的权力属于？',opts:['国务院','全国人民代表大会','最高人民法院','省级人大'],ans:1,exp:'《宪法》第 62 条：全国人民代表大会行使修改宪法的职权；第 64 条规定修改程序。'},
   {law:'constitution',q:'宪法规定中华人民共和国公民有受教育的？',opts:['仅权利','仅义务','权利和义务',' neither'],ans:2,exp:'《宪法》第 46 条：中华人民共和国公民有受教育的权利和义务。'}
+,
+  {law:'civil',q:'不满八周岁的未成年人属于哪类民事行为能力人？',opts:['完全','限制','无','视家庭条件而定'],ans:2,exp:'《民法典》第 20 条：不满八周岁的未成年人为无民事行为能力人，由其法定代理人代理实施民事法律行为。'},
+  {law:'civil',q:'下列哪项不是民事法律行为的有效要件？',opts:['行为人具有相应民事行为能力','意思表示真实','不违反强制性规定、不违背公序良俗','必须经过公证'],ans:3,exp:'《民法典》第 143 条规定的有效要件不含公证，公证只是特定情形下的形式要求。'},
+  {law:'civil',q:'因重大误解实施的民事法律行为，行为人有权？',opts:['请求法院或仲裁机构撤销','自动无效','要求对方双倍赔偿','一律继续履行'],ans:0,exp:'《民法典》第 147 条：基于重大误解实施的民事法律行为，行为人有权请求人民法院或者仲裁机构予以撤销。'},
+  {law:'civil',q:'一方以欺诈手段使对方在违背真实意思下实施行为，受欺诈方可以？',opts:['只能自认倒霉','请求法院或仲裁机构撤销','要求公安机关逮捕对方','自动变更合同'],ans:1,exp:'《民法典》第 148 条：一方以欺诈手段，使对方在违背真实意思的情况下实施的民事法律行为，受欺诈方有权请求撤销。'},
+  {law:'civil',q:'不动产物权的设立、变更、转让和消灭，一般经什么发生效力？',opts:['口头约定','依法登记','交付使用','付款即可'],ans:1,exp:'《民法典》第 209 条：不动产物权的设立、变更、转让和消灭，经依法登记，发生效力；未经登记，不发生效力，但法律另有规定的除外。'},
+  {law:'civil',q:'动产物权的设立和转让，一般自何时发生效力？',opts:['合同签订时','付款时','交付时','登记时'],ans:2,exp:'《民法典》第 224 条：动产物权的设立和转让，自交付时发生效力，但是法律另有规定的除外。'},
+  {law:'civil',q:'拾得遗失物，正确的做法是？',opts:['归拾得人所有','返还权利人，或送交公安等有关部门','卖掉后平分','放原地不管'],ans:1,exp:'《民法典》第 314 条：拾得遗失物，应当返还权利人；拾得人应当及时通知权利人领取，或者送交公安等有关部门。'},
+  {law:'civil',q:'赠与人在赠与财产权利转移前一般可撤销赠与，但哪种除外？',opts:['送同学一支笔','经过公证或具有公益、道德义务性质的赠与','口头答应请客','送一箱水果'],ans:1,exp:'《民法典》第 658 条：经过公证的赠与合同或者依法不得撤销的具有救灾、扶贫、助残等公益、道德义务性质的赠与合同，不适用任意撤销。'},
+  {law:'civil',q:'自然人之间的借款合同，一般自何时成立？',opts:['口头说好时','签合同书时','贷款人提供借款时','按手印时'],ans:2,exp:'《民法典》第 679 条：自然人之间的借款合同，自贷款人提供借款时成立。'},
+  {law:'civil',q:'租赁期限最长不得超过多少年？',opts:['十年','十五年','二十年','三十年'],ans:2,exp:'《民法典》第 705 条：租赁期限不得超过二十年；超过二十年的，超过部分无效。'},
+  {law:'civil',q:'租赁期限六个月以上的，应当采用什么形式？',opts:['口头即可','书面形式','公证形式','录音形式'],ans:1,exp:'《民法典》第 707 条：租赁期限六个月以上的，应当采用书面形式；未采用书面形式且无法确定期限的，视为不定期租赁。'},
+  {law:'civil',q:'约定的违约金过分高于造成的损失，当事人可以请求？',opts:['法院或仲裁机构适当减少','一律翻倍执行','全部免除债务','由对方决定'],ans:0,exp:'《民法典》第 585 条：约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。'},
+  {law:'civil',q:'当事人一方不履行合同义务，一般应承担哪种责任？',opts:['继续履行、采取补救措施或赔偿损失','只能赔精神损失','只需口头道歉','一律解除合同'],ans:0,exp:'《民法典》第 577 条：当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。'},
+  {law:'civil',q:'未经同意把同学照片做成搞笑表情包发群里，可能侵犯？',opts:['肖像权','专利权','商标权','抵押权'],ans:0,exp:'《民法典》第 1019 条：未经肖像权人同意，不得制作、使用、公开肖像权人的肖像，但是法律另有规定的除外。'},
+  {law:'civil',q:'下列谁不属于第一顺序法定继承人？',opts:['配偶','子女','父母','兄弟姐妹'],ans:3,exp:'《民法典》第 1127 条：第一顺序为配偶、子女、父母；第二顺序为兄弟姐妹、祖父母、外祖父母。'},
+  {law:'civil',q:'立有数份遗嘱、内容相抵触的，以哪份为准？',opts:['第一份','最后一份','公证的那份','字数最多的那份'],ans:1,exp:'《民法典》第 1142 条：立有数份遗嘱，内容相抵触的，以最后的遗嘱为准（民法典已取消公证遗嘱效力优先）。'},
+  {law:'civil',q:'饲养动物造成他人损害，饲养人什么情况下可不承担或减轻责任？',opts:['证明动物平时很乖','证明损害是因被侵权人故意或重大过失造成','证明自己没故意','证明动物是第一次'],ans:1,exp:'《民法典》第 1245 条：能证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。'},
+  {law:'civil',q:'没有法定或约定义务，为避免他人利益受损而管理事务，管理人可请求受益人？',opts:['偿还必要费用','支付全部报酬','赠送财产','加倍补偿'],ans:0,exp:'《民法典》第 979 条：无因管理中，管理人可以请求受益人偿还因管理事务而支出的必要费用。'},
+  {law:'criminal',q:'为了使国家、公共利益或他人权利免受正在发生的危险，不得已采取的行为是？',opts:['正当防卫','紧急避险','犯罪中止','自首'],ans:1,exp:'《刑法》第 21 条：为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在发生的危险，不得已采取的紧急避险行为，造成损害的，不负刑事责任。'},
+  {law:'criminal',q:'已经着手实行犯罪，自动放弃并有效防止结果发生，属于？',opts:['犯罪预备','犯罪未遂','犯罪中止','犯罪既遂'],ans:2,exp:'《刑法》第 24 条：自动放弃犯罪或自动有效防止犯罪结果发生的，是犯罪中止。'},
+  {law:'criminal',q:'对于中止犯，没有造成损害的，刑法规定？',opts:['应当免除处罚','应当从重处罚','一律判死刑','与既遂同罚'],ans:0,exp:'《刑法》第 24 条第 2 款：对于中止犯，没有造成损害的，应当免除处罚；造成损害的，应当减轻处罚。'},
+  {law:'criminal',q:'在共同犯罪中起次要或者辅助作用的，是？',opts:['主犯','从犯','教唆犯','累犯'],ans:1,exp:'《刑法》第 27 条：在共同犯罪中起次要或者辅助作用的，是从犯；对于从犯，应当从轻、减轻处罚或者免除处罚。'},
+  {law:'criminal',q:'教唆不满十八周岁的人犯罪的，应当？',opts:['从重处罚','免除处罚','不追究刑事责任','减轻一半'],ans:0,exp:'《刑法》第 29 条：教唆不满十八周岁的人犯罪的，应当从重处罚。'},
+  {law:'criminal',q:'一般累犯要求刑罚执行完毕或赦免后，几年内再犯应判有期徒刑以上之罪？',opts:['二年','三年','五年','十年'],ans:2,exp:'《刑法》第 65 条：刑罚执行完毕或者赦免以后，在五年以内再犯应当判处有期徒刑以上刑罚之罪的，是累犯（过失犯罪和不满十八周岁的人犯罪除外）。'},
+  {law:'criminal',q:'下列哪一类人依法不适用死刑？',opts:['犯罪时不满十八周岁的人','审判时已满七十周岁的人','所有女性','所有在外地犯罪的人'],ans:0,exp:'《刑法》第 49 条：犯罪的时候不满十八周岁的人和审判的时候怀孕的妇女，不适用死刑；审判时已满七十五周岁的人一般也不适用。'},
+  {law:'criminal',q:'拘役的期限是？',opts:['一个月以上六个月以下','六个月以上一年以下','一年以上五年以下','十天以下'],ans:0,exp:'《刑法》第 42 条：拘役的期限，为一个月以上六个月以下。'},
+  {law:'criminal',q:'有期徒刑的期限一般为？',opts:['一个月以上六个月以下','六个月以上十五年以下','一年以上二十年以下','无上限'],ans:1,exp:'《刑法》第 45 条：有期徒刑的期限，为六个月以上十五年以下（数罪并罚等情形另有规定）。'},
+  {law:'criminal',q:'下列哪类人不得适用缓刑？',opts:['犯罪时不满十八周岁的人','累犯和犯罪集团的首要分子','怀孕的妇女','已满七十五周岁的人'],ans:1,exp:'《刑法》第 74 条：对于累犯和犯罪集团的首要分子，不适用缓刑。'},
+  {law:'criminal',q:'从建筑物或者其他高空抛掷物品，情节严重的，可能构成？',opts:['高空抛物罪','交通肇事罪','侵占罪','非法经营罪'],ans:0,exp:'《刑法》第 291 条之二规定了高空抛物罪，情节严重的即构成，不要求实际砸伤人。'},
+  {law:'criminal',q:'以非法占有为目的，虚构事实使对方自愿交出财物，可能构成？',opts:['盗窃罪','诈骗罪','抢夺罪','侵占罪'],ans:1,exp:'《刑法》第 266 条：诈骗公私财物，数额较大的，构成诈骗罪；关键特征是对方因受骗而「自愿」交付。'},
+  {law:'constitution',q:'我国的根本制度是？',opts:['社会主义制度','人民代表大会制度','民族区域自治制度','基层群众自治制度'],ans:0,exp:'《宪法》第 1 条：社会主义制度是中华人民共和国的根本制度；人民代表大会制度是根本政治制度。'},
+  {law:'constitution',q:'中华人民共和国的一切权力属于？',opts:['人民','国务院','全国人大','公民个人'],ans:0,exp:'《宪法》第 2 条：中华人民共和国的一切权力属于人民。'},
+  {law:'constitution',q:'我国最高国家权力机关是？',opts:['国务院','全国人民代表大会','最高人民法院','中央军事委员会'],ans:1,exp:'《宪法》第 57 条：中华人民共和国全国人民代表大会是最高国家权力机关。'},
+  {law:'constitution',q:'行使国家立法权的是？',opts:['国务院','全国人大及其常委会','最高人民法院','省级人民政府'],ans:1,exp:'《宪法》第 58 条：全国人民代表大会和全国人民代表大会常务委员会行使国家立法权。'},
+  {law:'constitution',q:'修改宪法，须由全国人民代表大会以全体代表的多少通过？',opts:['过半数','三分之二以上多数','四分之三以上','全体一致'],ans:1,exp:'《宪法》第 64 条：宪法的修改，由全国人大常委会或者五分之一以上的全国人大代表提议，并由全国人大以全体代表的三分之二以上的多数通过。'},
+  {law:'constitution',q:'有权解释宪法、监督宪法实施的常设机关是？',opts:['国务院','全国人民代表大会常务委员会','最高人民法院','国家监察委员会'],ans:1,exp:'《宪法》第 67 条：全国人大常委会行使解释宪法、监督宪法实施等职权。'},
+  {law:'constitution',q:'我国最高国家行政机关是？',opts:['全国人大常委会','国务院','最高人民法院','国家监察委员会'],ans:1,exp:'《宪法》第 85 条：国务院即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。'},
+  {law:'constitution',q:'享有选举权和被选举权的法定年龄是？',opts:['十六周岁','十八周岁','二十周岁','二十二周岁'],ans:1,exp:'《宪法》第 34 条：年满十八周岁的公民（除依法被剥夺政治权利者外）都有选举权和被选举权。'},
+  {law:'constitution',q:'被选为中华人民共和国主席、副主席，须年满？',opts:['三十五周岁','四十周岁','四十五周岁','五十周岁'],ans:2,exp:'《宪法》第 79 条：有选举权和被选举权的年满四十五周岁的中华人民共和国公民可以被选为国家主席、副主席。'},
+  {law:'constitution',q:'宪法规定，劳动既是公民的？',opts:['仅权利','仅义务','权利和义务','既非权利也非义务'],ans:2,exp:'《宪法》第 42 条：中华人民共和国公民有劳动的权利和义务。'},
+  {law:'constitution',q:'公民对国家机关工作人员违法失职行为提出申诉、控告或检举时，不得？',opts:['实名举报','捏造或者歪曲事实进行诬告陷害','向主管部门反映','委托代理人'],ans:1,exp:'《宪法》第 41 条：不得捏造或者歪曲事实进行诬告陷害。'},
+  {law:'constitution',q:'公民在年老、疾病或者丧失劳动能力的情况下，有从国家和社会获得？',opts:['物质帮助的权利','无限赔偿的权利','免于一切义务的权利','优先就业的权利'],ans:0,exp:'《宪法》第 45 条：中华人民共和国公民在年老、疾病或者丧失劳动能力的情况下，有从国家和社会获得物质帮助的权利。'}
 ];
 var FLASHCARDS = [
   ['民法典 · 定金罚则','给付定金方违约无权请求返还；收受方违约双倍返还（第 587 条）。'],
@@ -180,6 +256,15 @@ var FLASHCARDS = [
   ['宪法 · 人格尊严','禁止侮辱、诽谤和诬告陷害（第 38 条）。'],
   ['宪法 · 通信秘密','仅公安机关或检察机关依法律程序可检查（第 40 条）。'],
   ['宪法 · 权利边界','行使自由不得损害国家、社会、集体和他人合法权利（第 51 条）。']
+,
+  ['民法典 · 无因管理','没有法定或约定义务替人管事，可请求偿还必要费用（第 979 条）。'],
+  ['民法典 · 不当得利','没有法律根据取得不当利益，受损失人可请求返还（第 985 条）。'],
+  ['民法典 · 遗嘱效力','数份遗嘱内容抵触，以最后的遗嘱为准（第 1142 条）。'],
+  ['民法典 · 肖像权','未经同意不得制作、使用、公开他人肖像，法律另有规定除外（第 1019 条）。'],
+  ['刑法 · 犯罪中止','自动放弃或有效防止结果发生；无损害应免除处罚（第 24 条）。'],
+  ['刑法 · 累犯','刑罚执行完毕或赦免后五年内再犯应判有期徒刑以上之罪（第 65 条）。'],
+  ['刑法 · 高空抛物罪','从高空抛掷物品情节严重即构成，不要求砸到人（第 291 条之二）。'],
+  ['宪法 · 宪法修改','全国人大提议并由全体代表三分之二以上多数通过（第 64 条）。']
 ];
 var MEMES = [
   '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="8" width="44" height="32" rx="4" fill="#fff6e5" stroke="#c0392b" stroke-width="3"/><text x="72" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#c0392b" font-family="sans-serif">错</text><line x1="62" y1="40" x2="62" y2="56" stroke="#f7cf6b" stroke-width="7"/><circle cx="42" cy="66" r="28" fill="#f7cf6b"/><path d="M28 60q6-6 12 0M46 60q6-6 12 0" stroke="#2a1e0a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="66" r="2.8" fill="#2a1e0a"/><circle cx="52" cy="66" r="2.8" fill="#2a1e0a"/><path d="M34 80q8-7 16 0" stroke="#2a1e0a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
@@ -187,7 +272,7 @@ var MEMES = [
   '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="56" r="34" fill="#f7cf6b"/><path d="M28 48l16 5M72 48l-16 5" stroke="#2a1e0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="37" cy="55" r="3.5" fill="#2a1e0a"/><circle cx="63" cy="55" r="3.5" fill="#2a1e0a"/><path d="M40 74q10 8 20 0" stroke="#2a1e0a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M18 40q14-24 34-14l-8 14z" fill="#f7cf6b" stroke="#c99a2e" stroke-width="2"/><path d="M76 30q6 8 2 14" stroke="#7ec8ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
 ];
 var MEME_WORDS = ['举牌了：差一点点～','呜呜，这题有点 law 住你了','别哭，再翻一眼法条就懂','扶额一下，法槌先放放～'];
-var lawFilter = 'all', mode = 'case', ci = 0, qi = 0, stars = 0, memeIdx = 0;
+var lawFilter = 'all', mode = 'case', ci = 0, qi = 0, stars = 0, memeIdx = 0, quizMode = 'seq', randQueue = null, randRight = 0;
 try { stars = parseInt(localStorage.getItem('lawCourtStars')||'0',10)||0; } catch(e){}
 function saveStars(){ try{ localStorage.setItem('lawCourtStars', String(stars)); }catch(e){} }
 function paintStars(){ document.getElementById('starCount').textContent = '★ ' + stars; }
@@ -195,7 +280,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 var audioCtx = null;
 function ding(){ try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); var now=audioCtx.currentTime; [880,1318.5].forEach(function(f,i){ var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,now+i*0.09); g.gain.exponentialRampToValueAtTime(0.18,now+i*0.09+0.015); g.gain.exponentialRampToValueAtTime(0.0001,now+i*0.09+0.42); o.connect(g); g.connect(audioCtx.destination); o.start(now+i*0.09); o.stop(now+i*0.09+0.45); }); }catch(e){} }
 function bonk(){ try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); var now=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='triangle'; o.frequency.setValueAtTime(320,now); o.frequency.exponentialRampToValueAtTime(180,now+0.22); g.gain.setValueAtTime(0.12,now); g.gain.exponentialRampToValueAtTime(0.0001,now+0.25); o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now+0.26); }catch(e){} }
-function buildBar(){ var b=document.getElementById('lawBar'), arr=[['all','全部'],['civil','民法典'],['criminal','刑法'],['constitution','宪法']]; b.innerHTML=''; arr.forEach(function(x){ var t=document.createElement('button'); t.textContent=x[1]; t.className=(lawFilter===x[0]?'on':''); t.onclick=function(){ lawFilter=x[0]; ci=0; qi=0; buildBar(); renderCase(); renderQuiz(); }; b.appendChild(t); }); }
+function buildBar(){ var b=document.getElementById('lawBar'), arr=[['all','全部'],['civil','民法典'],['criminal','刑法'],['constitution','宪法']]; b.innerHTML=''; arr.forEach(function(x){ var t=document.createElement('button'); t.textContent=x[1]; t.className=(lawFilter===x[0]?'on':''); t.onclick=function(){ lawFilter=x[0]; ci=0; qi=0; quizMode='seq'; randQueue=null; buildBar(); syncQuizBar(); renderCase(); renderQuiz(); }; b.appendChild(t); }); }
 function caseList(){ return CASES.map(function(c,i){ return {c:c,i:i}; }).filter(function(x){ return lawFilter==='all'||x.c.law===lawFilter; }); }
 function quizList(){ return QUIZ.map(function(q,i){ return {q:q,i:i}; }).filter(function(x){ return lawFilter==='all'||x.q.law===lawFilter; }); }
 function nextBtn(text,fn){ var b=document.createElement('button'); b.className='nextBtn'; b.textContent=text; b.onclick=fn; return b; }
@@ -222,11 +307,34 @@ function renderCase(){
     r.appendChild(nextBtn(ci<list.length-1?'下一案 →':'再来一轮 ↻',function(){ ci=(ci+1)%list.length; renderCase(); window.scrollTo({top:0,behavior:'smooth'}); }));
   }; });
 }
+function syncQuizBar(){
+  var sb=document.getElementById('btnSeq'), rb=document.getElementById('btnRand'), info=document.getElementById('quizInfo');
+  sb.className=(quizMode==='seq'?'on':''); rb.className=(quizMode==='rand'?'on':'');
+  info.textContent=(quizMode==='rand' ? '随机局 · 第 '+Math.min(qi+1,randQueue.length)+' / '+randQueue.length+' 题' : '共 '+quizList().length+' 题 · 按顺序练');
+}
+function startRandom(){
+  var pool=quizList().map(function(x){ return x.i; });
+  for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), tmp=pool[i]; pool[i]=pool[j]; pool[j]=tmp; }
+  randQueue=pool.slice(0,Math.min(5,pool.length)); qi=0; randRight=0; quizMode='rand';
+  syncQuizBar(); renderQuiz(); window.scrollTo({top:0,behavior:'smooth'});
+}
 function renderQuiz(){
+  var box=document.getElementById('quizBox');
+  if(quizMode==='rand' && (!randQueue || !randQueue.length)){ quizMode='seq'; }
+  syncQuizBar();
+  if(quizMode==='rand' && qi>=randQueue.length){
+    box.innerHTML='<div class="caseNo"><span class="badge">随机局</span>本局小结</div>'
+      +'<div class="caseTitle">收槌！答对 '+randRight+' / '+randQueue.length+' 题</div>'
+      +'<p class="fact">'+(randRight===randQueue.length?'全对，这把稳得很～':'错的那几题，点回法条再看一眼就好。')+'</p>';
+    var again=nextBtn('🎲 再来一局',startRandom);
+    var back=nextBtn('返回顺序练题',function(){ quizMode='seq'; randQueue=null; qi=0; syncQuizBar(); renderQuiz(); });
+    back.style.marginTop='8px'; back.style.background='#1b232d'; back.style.color='#c9d6e6'; back.style.border='1px solid #2c3745';
+    box.appendChild(again); box.appendChild(back); return;
+  }
   var list=quizList(); if(!list.length) return;
-  if(qi>=list.length) qi=0;
-  var item=list[qi], q=item.q, box=document.getElementById('quizBox');
-  var h='<div class="caseNo"><span class="badge">'+LAWS[q.law]+'</span>练题 '+(qi+1)+' / '+list.length+'</div>';
+  if(quizMode==='seq' && qi>=list.length) qi=0;
+  var q = quizMode==='rand' ? QUIZ[randQueue[qi]] : list[qi].q;
+  var h='<div class="caseNo"><span class="badge">'+LAWS[q.law]+'</span>'+(quizMode==='rand'?'随机局 ':'练题 ')+(qi+1)+' / '+(quizMode==='rand'?randQueue.length:list.length)+'</div>';
   h+='<div class="caseTitle">'+esc(q.q)+'</div><div class="opts">';
   q.opts.forEach(function(o,i){ h+='<button data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>'; });
   h+='</div><div id="quizResult"></div>';
@@ -236,13 +344,16 @@ function renderQuiz(){
     box.querySelectorAll('.opts button').forEach(function(x){ x.classList.add('done'); });
     b.classList.add(ok?'right':'wrong');
     var img='';
-    if(ok){ stars++; saveStars(); paintStars(); ding(); }
+    if(ok){ stars++; if(quizMode==='rand')randRight++; saveStars(); paintStars(); ding(); }
     else { bonk(); img='<div class="meme show">'+MEMES[memeIdx%MEMES.length]+'</div>'; memeIdx++; }
     r.className='result '+(ok?'ok':'near');
     r.innerHTML=img+'<div class="tag">'+(ok?'✅ 叮！答对了 +1 颗星':'😝 '+MEME_WORDS[(memeIdx-1)%MEME_WORDS.length])+'</div><div class="law">'+esc(q.exp)+'</div>';
-    r.appendChild(nextBtn(qi<list.length-1?'下一题 →':'再来一轮 ↻',function(){ qi=(qi+1)%list.length; renderQuiz(); window.scrollTo({top:0,behavior:'smooth'}); }));
+    var end = quizMode==='rand' ? qi>=randQueue.length-1 : qi>=list.length-1;
+    r.appendChild(nextBtn(end?(quizMode==='rand'?'看本局小结 ↻':'再来一轮 ↻'):'下一题 →',function(){ qi++; renderQuiz(); window.scrollTo({top:0,behavior:'smooth'}); }));
   }; });
 }
+document.getElementById('btnSeq').onclick=function(){ quizMode='seq'; randQueue=null; qi=0; syncQuizBar(); renderQuiz(); };
+document.getElementById('btnRand').onclick=startRandom;
 function switchMode(m){ mode=m; ['case','quiz','card'].forEach(function(k){ var el=document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)); if(el)el.classList.toggle('on',k===m); }); document.getElementById('caseView').classList.toggle('hide',m!=='case'); document.getElementById('quizView').classList.toggle('hide',m!=='quiz'); document.getElementById('cardView').classList.toggle('hide',m!=='card'); }
 document.getElementById('tabCase').onclick=function(){switchMode('case');};
 document.getElementById('tabQuiz').onclick=function(){switchMode('quiz');};
