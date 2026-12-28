@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>⚖️ 法学小法庭</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#0b0f14;color:#e8edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}button{font-family:inherit;cursor:pointer}
+#app{max-width:680px;margin:0 auto;padding:0 16px 60px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;background:rgba(11,15,20,.96);border-bottom:1px solid #232c36;padding:12px 16px;margin:0 -16px 18px}
+.brand{font-size:16px;font-weight:700;color:#f5c96b;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs button{background:transparent;color:#8b97a6;border:1px solid #2c3745;border-radius:16px;padding:5px 12px;font-size:12px;white-space:nowrap}
+.tabs button.on{background:#f5c96b;color:#1a1305;border-color:#f5c96b;font-weight:700}
+#starCount{color:#f5c96b;font-size:13px;white-space:nowrap}
+.card{background:#141a21;border:1px solid #232c36;border-radius:16px;padding:20px 18px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.caseNo{font-size:11px;color:#8b97a6;letter-spacing:1px;margin-bottom:6px}
+.caseTitle{font-size:19px;font-weight:700;color:#f5c96b;margin-bottom:12px}
+.fact{font-size:14.5px;color:#dbe4ef;background:#0e131a;border-left:3px solid #f5c96b;border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:14px}
+.roles{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.roleBtn{text-align:left;background:#1b232d;border:1px solid #2c3745;color:#c9d6e6;border-radius:10px;padding:10px 13px;font-size:13.5px}
+.roleBtn.active{border-color:#f5c96b;background:rgba(245,201,107,.1);color:#f7e2b0}
+.roleBtn b{color:#f5c96b;margin-right:6px}
+.q{font-size:13px;color:#8b97a6;margin-bottom:9px}
+.verdicts{display:flex;flex-direction:column;gap:8px}
+.verdicts button{background:rgba(245,201,107,.08);border:1px solid rgba(245,201,107,.4);color:#f5c96b;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;text-align:left}
+.verdicts button:hover{background:rgba(245,201,107,.16)}
+.result{margin-top:14px;border-radius:12px;padding:14px 16px;background:#101820;border:1px solid #2c3745;font-size:13.5px;color:#c9d6e6}
+.result.ok{border-color:rgba(122,214,157,.55);background:rgba(50,120,80,.12)}
+.result.near{border-color:rgba(245,201,107,.5);background:rgba(245,201,107,.08)}
+.result .tag{font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.result.ok .tag{color:#7ed6a0}.result.near .tag{color:#f5c96b}
+.result .law{color:#f5c96b;font-weight:600;margin:8px 0 4px}
+.nextBtn{margin-top:14px;width:100%;background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none;border-radius:10px;padding:11px 0;font-size:14px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flash{background:#141a21;border:1px solid #2c3745;border-radius:12px;padding:14px;min-height:118px;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.flash:hover{border-color:#f5c96b}
+.flash .fq{font-size:13px;color:#dbe4ef}
+.flash .fa{font-size:12px;color:#f5c96b;display:none;margin-top:8px}
+.flash.open .fq{display:none}.flash.open .fa{display:block}
+.hint{font-size:12px;color:#5c6875;text-align:center;margin-top:10px}
+.hide{display:none!important}
+#lock{position:fixed;inset:0;z-index:200000;background:radial-gradient(circle at 50% 30%,#16324e,#070c14 75%);display:flex;align-items:center;justify-content:center;padding:20px}
+.lockBox{width:min(360px,92%);background:rgba(9,16,26,.95);border:1.5px solid #f5c96b;border-radius:14px;padding:22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lockBox h2{color:#f5c96b;font-size:25px;letter-spacing:3px;margin-bottom:6px}
+.lockBox p{color:#8fa8c4;font-size:12px;margin-bottom:16px}
+#lockPwd{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #2e4a6b;background:#0d1724;color:#e8eef8;font-size:15px;text-align:center;outline:none;user-select:text;-webkit-user-select:text}
+#lockPwd:focus{border-color:#f5c96b}
+#lockGo{margin-top:12px;width:100%;background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none;border-radius:9px;padding:10px 0;font-size:15px;font-weight:800;letter-spacing:2px}
+#lockMsg{margin-top:8px;font-size:12px;color:#ff9a9a;min-height:16px}
+#welcome{position:fixed;inset:0;z-index:150000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,12,20,.8);backdrop-filter:blur(4px)}
+.wCard{width:min(340px,92%);background:linear-gradient(160deg,#1a2433,#111822);border:1px solid rgba(245,201,107,.45);border-radius:18px;padding:24px 20px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#starCanvas{display:block;margin:0 auto 4px;width:104px;height:104px;cursor:pointer}
+.wTitle{color:#f5c96b;font-size:18px;font-weight:700;letter-spacing:1px;margin-bottom:8px}
+.wText{color:#c9d6e6;font-size:13.5px;line-height:1.9;margin:0 0 16px}
+#starLine{color:#f5c96b;font-size:12.5px;min-height:18px;margin:-4px 0 10px}
+#wGo{width:100%;background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none;border-radius:10px;padding:11px 0;font-size:14px;font-weight:800}
+</style>
+</head>
+<body>
+<div id="lock"><div class="lockBox">
+  <h2>⚖️ 法学小法庭</h2>
+  <p>专属入口 · 请输入口令</p>
+  <input id="lockPwd" type="text" placeholder="输入口令" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+  <button id="lockGo">进入</button>
+  <div id="lockMsg"></div>
+</div></div>
+<div id="welcome"><div class="wCard">
+  <canvas id="starCanvas" width="160" height="160" title="点一下"></canvas>
+  <div class="wTitle">法学小法庭</div>
+  <p class="wText">审十个生活里的小案子，攒十颗星。<br/>不用背法条，落槌就知道了。</p>
+  <div id="starLine"></div>
+  <button id="wGo">⚖️ 开始开庭</button>
+</div></div>
+<div id="app" class="hide">
+  <div class="top"><span class="brand">⚖️ 法学小法庭</span><span id="starCount">★ 0</span>
+    <div class="tabs"><button id="tabCase" class="on">审案</button><button id="tabCard">法条卡</button></div>
+  </div>
+  <div id="caseView"><div class="card" id="caseBox"></div></div>
+  <div id="cardView" class="hide">
+    <div class="card"><div class="caseTitle">📜 法条卡</div><div class="q">点一张翻面，都是生活里用得上的。</div><div class="grid" id="flashGrid"></div></div>
+  </div>
+  <div class="hint">法条依据《中华人民共和国民法典》《中华人民共和国刑法》，供学习参考，个案以专业意见为准。</div>
+</div>
+<script>
+'use strict';
+var CASES = [
+  {no:'案号 001', title:'定金还是订金？', fact:'你看中一台相机，店家让你先交 500 元「ding金」。后来你反悔不买了，店家说这钱不退；如果写的是另一个「订」，结果却不一样。',
+   a:'店家：写的是「定金」，按担保规则，给付方违约无权请求返还。',
+   b:'买家：不就一个读音吗，凭什么不给我退？',
+   opts:[{t:'判店家赢，定金不退', ok:true}, {t:'判买家赢，必须全退', ok:false}, {t:'各让一半，退 250', ok:false}],
+   law:'《民法典》第 586、587 条：定金合同自实际交付定金时成立，给付定金的一方不履行债务的，无权请求返还定金；「订金」不具有担保性质。',
+   note:'一字之差，差的是一笔退款。签单子前，看清是哪个 ding。'},
+  {no:'案号 002', title:'见到有人晕倒，扶不扶？', fact:'路上有人突然倒地，你上前急救，按压时弄伤了对方肋骨。事后对方说「是你按伤的」。',
+   a:'伤者：我本来没伤，就是你救的时候弄的，得赔。',
+   b:'救助人：我是自愿帮忙救人的，当时情况紧急。',
+   opts:[{t:'判救助人不担责', ok:true}, {t:'判救助人赔一半', ok:false}, {t:'判救助人全赔', ok:false}],
+   law:'《民法典》第 184 条：因自愿实施紧急救助行为造成受助人损害的，救助人不承担民事责任。',
+   note:'这条被叫作「好人条款」，就是让人敢伸手。'},
+  {no:'案号 003', title:'小朋友偷偷充了三千块', fact:'10 岁的小明拿家长手机给游戏充值 3000 元，家长发现后找平台要求退款。',
+   a:'平台：钱已经到账、服务已提供，不退。',
+   b:'家长：他才 10 岁，这钱不该由他决定。',
+   opts:[{t:'判家长赢，可主张返还', ok:true}, {t:'判平台赢，概不退换', ok:false}, {t:'看孩子充没充到 5000', ok:false}],
+   law:'《民法典》第 19、145 条：八周岁以上未成年人为限制民事行为能力人，与其年龄、智力不相适应的民事法律行为，需法定代理人同意或追认，否则无效。',
+   note:'判断标准不是「几岁」，是「这笔钱跟他的年纪相不相称」。'},
+  {no:'案号 004', title:'楼上扔下来的瓶子', fact:'某楼里有人从高空扔下玻璃瓶，砸伤了路人。查了半天没找到具体是哪一户扔的。',
+   a:'路人：整栋楼都脱不了干系，先查清楚。',
+   b:'住户：又不是我扔的，凭什么要我管？',
+   opts:[{t:'公安应依法调查，可能加害者举证否则补偿', ok:true}, {t:'找不到人就算了', ok:false}, {t:'全楼一律等额赔偿', ok:false}],
+   law:'《民法典》第 1254 条：禁止从建筑物中抛掷物品；公安等机关应依法及时调查查清责任人；经调查难以确定具体侵权人的，由可能加害的建筑物使用人给予补偿（能证明自己不是侵权人的除外）。',
+   note:'它不是「连坐」，是先把调查责任压给该查的人。'},
+  {no:'案号 005', title:'顺路捎你一程，出了车祸', fact:'朋友顺路免费搭你回家，路上他轻微操作失误出了事故，你受伤了。',
+   a:'搭车人：你开车出的事，就该全额赔我。',
+   b:'车主：我是好心免费捎你，不是营运。',
+   opts:[{t:'判减轻车主赔偿责任', ok:true}, {t:'判车主全额赔偿', ok:false}, {t:'判车主一分不赔', ok:false}],
+   law:'《民法典》第 1217 条：非营运机动车发生交通事故造成无偿搭乘人损害，属于该机动车一方责任的，应当减轻其赔偿责任，但机动车使用人有故意或者重大过失的除外。',
+   note:'好意要被善待，但也不是「免责金牌」。'},
+  {no:'案号 006', title:'欠钱拖了四年才想起', fact:'同学借了你 2000 元，说好下月还，一直没还。四年后你才想起来要起诉。',
+   a:'你：欠债还钱，什么时候要都行。',
+   b:'对方：都过去这么久了，早过时效了吧。',
+   opts:[{t:'一般已过三年诉讼时效，胜诉权受影响', ok:true}, {t:'欠钱永远不过期，随便什么时候告', ok:false}, {t:'过一年就不能要了', ok:false}],
+   law:'《民法典》第 188 条：向人民法院请求保护民事权利的诉讼时效期间为三年，自权利人知道或者应当知道权利受到损害及义务人之日起计算。',
+   note:'时效过了不等于债没了，但对方一抗辩，法院就不好帮你强制要了。'},
+  {no:'案号 007', title:'捡到钱包，不还行吗？', fact:'你在食堂捡到一个装有现金和证件的钱包，失主找来，你懒得理，也没还。',
+   a:'失主：是我的东西，请还给我。',
+   b:'捡到人：捡到的就是我的，凭什么还。',
+   opts:[{t:'构成不当得利，应返还；数额大且拒不退还还可能涉侵占', ok:true}, {t:'谁捡到归谁', ok:false}, {t:'只要没主动偷就没责任', ok:false}],
+   law:'《民法典》第 985 条：得利人没有法律根据取得不当利益的，受损失的人可以请求返还；《刑法》第 270 条规定了侵占罪（数额较大、拒不退还，告诉才处理）。',
+   note:'「捡到」不是取得所有权的理由。'},
+  {no:'案号 008', title:'「最终解释权归本店」', fact:'奶茶店海报写着「最终解释权归本店所有」，后来活动规则临时改了，说以店里说法为准。',
+   a:'店家：海报写了，解释权在我。',
+   b:'顾客：那不是想怎么改就怎么改？',
+   opts:[{t:'该格式条款可能无效，不能排除消费者主要权利', ok:true}, {t:'写了就有效，店家说了算', ok:false}, {t:'只要盖了章就有效', ok:false}],
+   law:'《民法典》第 497 条：提供格式条款一方不合理地免除或者减轻其责任、加重对方责任、限制对方主要权利的，该条款无效。',
+   note:'看到「最终解释权」，反而该多留个心眼。'},
+  {no:'案号 009', title:'把同学的照片做成表情包', fact:'你拍了同学一张有点搞怪的照片，做成表情包发到班级群，同学很不高兴要求删除。',
+   a:'同学：没经过我同意，别用我脸。',
+   b:'你：又没商用，大家图一乐。',
+   opts:[{t:'一般应征得同意，非商用不必然免责', ok:true}, {t:'不赚钱就随便用', ok:false}, {t:'发群里就不算公开', ok:false}],
+   law:'《民法典》第 1019 条：未经肖像权人同意，不得制作、使用、公开肖像权人的肖像，但是法律另有规定的除外；第 1020 条规定了合理使用情形。',
+   note:'「没赚钱」不是万能挡箭牌，发群里已经是公开了。'},
+  {no:'案号 010', title:'赌输的欠条', fact:'几个同学打赌输了，写下「欠 500 元」的欠条。事后赢家拿着欠条来要钱。',
+   a:'赢家：白纸黑字写了欠条，就得给。',
+   b:'输家：这是打赌，不是真借钱。',
+   opts:[{t:'赌债不受法律保护，不能据此强制还款', ok:true}, {t:'有欠条就必须还', ok:false}, {t:'超过 300 才用还', ok:false}],
+   law:'《民法典》第 153 条：违背公序良俗的民事法律行为无效；赌博形成的债务因基础行为违法背俗，不受法律保护。',
+   note:'欠条长得好，不代表背后那笔账站得住。'}
+];
+var FLASHCARDS = [
+  ['定金 vs 订金','定金有担保效力适用罚则；订金一般视作预付款，不适用罚则。'],
+  ['紧急救助','自愿施救造成受助人损害，救助人不担民事责任（民法典184）。'],
+  ['限制民事行为能力','8 周岁以上，大额消费需法定代理人同意或追认。'],
+  ['高空抛物','禁止抛掷；公安应及时调查，难定侵权人时可能加害者补偿。'],
+  ['好意同乘','无偿搭乘出事故，属机动车一方责任时应减轻赔偿。'],
+  ['诉讼时效','普通民事诉讼时效为三年。'],
+  ['不当得利','没有法律根据取得利益，受损失方可请求返还。'],
+  ['格式条款','不合理免除己方责任、限制对方主要权利的条款无效。'],
+  ['肖像权','未经同意不得制作、使用、公开他人肖像，法律另有规定除外。'],
+  ['公序良俗','违背公序良俗的民事法律行为无效（赌债即典型）。']
+];
+var idx = 0, stars = 0;
+try { stars = parseInt(localStorage.getItem('lawCourtStars')||'0',10)||0; } catch(e){}
+function saveStars(){ try{ localStorage.setItem('lawCourtStars', String(stars)); }catch(e){} }
+function paintStars(){ document.getElementById('starCount').textContent = '★ ' + stars; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderCase(){
+  var c = CASES[idx], box = document.getElementById('caseBox');
+  var h = '<div class="caseNo">'+c.no+' · '+(idx+1)+' / '+CASES.length+'</div>';
+  h += '<div class="caseTitle">'+esc(c.title)+'</div>';
+  h += '<div class="fact">'+esc(c.fact)+'</div>';
+  h += '<div class="roles"><button class="roleBtn" data-r="a"><b>原告 / 甲方</b>'+esc(c.a)+'</button>';
+  h += '<button class="roleBtn" data-r="b"><b>被告 / 乙方</b>'+esc(c.b)+'</button></div>';
+  h += '<div class="q">你是法官，这一槌怎么落？</div><div class="verdicts">';
+  c.opts.forEach(function(o,i){ h += '<button data-o="'+i+'">'+esc(o.t)+'</button>'; });
+  h += '</div><div id="verdictResult"></div>';
+  box.innerHTML = h;
+  box.querySelectorAll('.roleBtn').forEach(function(b){ b.onclick=function(){ box.querySelectorAll('.roleBtn').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); }; });
+  box.querySelectorAll('.verdicts button').forEach(function(b){
+    b.onclick = function(){
+      var o = c.opts[+b.getAttribute('data-o')], r = document.getElementById('verdictResult');
+      var cls = o.ok ? 'ok' : 'near';
+      var tag = o.ok ? '⚖️ 判得漂亮 +1 颗星' : '差一点点，看看依据';
+      if(o.ok){ stars++; saveStars(); paintStars(); }
+      r.className = 'result ' + cls;
+      r.innerHTML = '<div class="tag">'+tag+'</div><div class="law">'+esc(c.law)+'</div><div>'+esc(c.note)+'</div>';
+      var next = document.createElement('button');
+      next.className='nextBtn';
+      next.textContent = (idx < CASES.length-1) ? '下一案 →' : '审完啦，翻翻法条卡 →';
+      next.onclick = function(){
+        if(idx < CASES.length-1){ idx++; renderCase(); document.getElementById('caseBox').scrollIntoView({behavior:'smooth'}); }
+        else { document.getElementById('tabCard').click(); }
+      };
+      r.appendChild(next);
+    };
+  });
+}
+document.getElementById('tabCase').onclick=function(){ this.classList.add('on'); document.getElementById('tabCard').classList.remove('on'); document.getElementById('caseView').classList.remove('hide'); document.getElementById('cardView').classList.add('hide'); };
+document.getElementById('tabCard').onclick=function(){ this.classList.add('on'); document.getElementById('tabCase').classList.remove('on'); document.getElementById('cardView').classList.remove('hide'); document.getElementById('caseView').classList.add('hide'); };
+var fg = document.getElementById('flashGrid');
+FLASHCARDS.forEach(function(p){
+  var d = document.createElement('div'); d.className='flash';
+  d.innerHTML = '<div class="fq">'+esc(p[0])+'</div><div class="fa">'+esc(p[1])+'</div>';
+  d.onclick=function(){ d.classList.toggle('open'); };
+  fg.appendChild(d);
+});
+paintStars(); renderCase();
+(function(){
+  var PASS='古灵精怪小恶魔', lock=document.getElementById('lock'), inp=document.getElementById('lockPwd'), msg=document.getElementById('lockMsg'), go=document.getElementById('lockGo');
+  function tryUnlock(){ if(inp.value.trim()===PASS){ lock.classList.add('hide'); } else { msg.textContent='口令不对哦～'; inp.value=''; inp.focus(); } }
+  go.onclick=tryUnlock; inp.addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock();}); setTimeout(function(){inp.focus();},100);
+  if(location.protocol.indexOf('http')===0){
+    var l=document.createElement('link'); l.rel='manifest'; l.href='./manifest.json'; document.head.appendChild(l);
+    if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){}); }); }
+  }
+  var w=document.getElementById('welcome'), wGo=document.getElementById('wGo');
+  wGo.onclick=function(){ w.classList.add('hide'); document.getElementById('app').classList.remove('hide'); };
+})();
+(function(){
+  var cv=document.getElementById('starCanvas'), ctx=cv.getContext('2d'), S=160, cx=80, cy=80, R=56, drawn=false, raf=null;
+  function path(u){ ctx.beginPath(); var N=360, end=Math.max(1,Math.round(N*u)); for(var i=0;i<=end;i++){ var t=i/N*Math.PI*2-Math.PI/2, r=R*(1-0.62*Math.abs(Math.sin(2.5*t))); var x=cx+r*Math.cos(t), y=cy+r*Math.sin(t); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); } }
+  function idle(){ ctx.clearRect(0,0,S,S); path(1); ctx.strokeStyle='rgba(245,201,107,.28)'; ctx.lineWidth=1.6; ctx.stroke(); }
+  function glow(){ var a=0; function f(){ a+=0.04; ctx.clearRect(0,0,S,S); ctx.save(); ctx.shadowColor='rgba(245,201,107,.8)'; ctx.shadowBlur=10+7*Math.sin(a); path(1); ctx.fillStyle='rgba(245,201,107,.2)'; ctx.fill(); ctx.strokeStyle='#f5c96b'; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke(); ctx.restore(); raf=requestAnimationFrame(f); } f(); }
+  cv.addEventListener('click',function(){ if(drawn)return; drawn=true; cancelAnimationFrame(raf); var t0=performance.now(); function frame(now){ var p=Math.min(1,(now-t0)/1100), e=1-Math.pow(1-p,3); ctx.clearRect(0,0,S,S); ctx.save(); ctx.shadowColor='rgba(245,201,107,.75)'; ctx.shadowBlur=16; path(e); ctx.fillStyle='rgba(245,201,107,.16)'; ctx.fill(); ctx.strokeStyle='#f5c96b'; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke(); ctx.restore(); if(p<1)raf=requestAnimationFrame(frame); else { document.getElementById('starLine').textContent='第一颗星，先替你留着'; glow(); } } raf=requestAnimationFrame(frame); });
+  idle();
+})();
+</script>
+</body>
+</html>
