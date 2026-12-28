@@ -38,7 +38,7 @@
 .result .tag{font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:6px}
 .result.ok .tag{color:#7ed6a0}.result.near .tag{color:#f5c96b}
 .result .law{color:#f5c96b;font-weight:600;margin:8px 0 4px}
-.meme{float:right;width:78px;height:78px;margin:0 0 6px 10px;display:none}
+.meme{float:right;width:92px;height:92px;margin:0 0 6px 10px;display:none}
 .meme.show{display:block}
 .nextBtn{margin-top:14px;width:100%;background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none;border-radius:10px;padding:11px 0;font-size:14px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -182,11 +182,11 @@ var FLASHCARDS = [
   ['宪法 · 权利边界','行使自由不得损害国家、社会、集体和他人合法权利（第 51 条）。']
 ];
 var MEMES = [
-  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="38" fill="#f7cf6b"/><path d="M28 40q8-9 16 0M56 40q8-9 16 0" stroke="#2a1e0a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="36" cy="48" r="3" fill="#2a1e0a"/><circle cx="64" cy="48" r="3" fill="#2a1e0a"/><ellipse cx="50" cy="68" rx="11" ry="8" fill="#2a1e0a"/><path d="M18 30l6-8M82 30l-6-8" stroke="#f7cf6b" stroke-width="4" stroke-linecap="round"/></svg>',
-  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="38" fill="#f7cf6b"/><path d="M26 36l20 8M74 36l-20 8" stroke="#2a1e0a" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="48" r="4" fill="#2a1e0a"/><circle cx="64" cy="48" r="4" fill="#2a1e0a"/><path d="M40 70q10-10 20 0" stroke="#2a1e0a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M72 28q6 8 2 14" stroke="#7ec8ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
-  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="38" fill="#f7cf6b"/><path d="M28 44q8-10 16 0M56 44q8-10 16 0" stroke="#2a1e0a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="68" r="7" fill="#2a1e0a"/><path d="M20 62q4 12 10 16M80 62q-4 12-10 16" stroke="#2a1e0a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="8" width="44" height="32" rx="4" fill="#fff6e5" stroke="#c0392b" stroke-width="3"/><text x="72" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#c0392b" font-family="sans-serif">错</text><line x1="62" y1="40" x2="62" y2="56" stroke="#f7cf6b" stroke-width="7"/><circle cx="42" cy="66" r="28" fill="#f7cf6b"/><path d="M28 60q6-6 12 0M46 60q6-6 12 0" stroke="#2a1e0a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="66" r="2.8" fill="#2a1e0a"/><circle cx="52" cy="66" r="2.8" fill="#2a1e0a"/><path d="M34 80q8-7 16 0" stroke="#2a1e0a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="54" r="34" fill="#f7cf6b"/><path d="M28 46q8-8 16 0M56 46q8-8 16 0" stroke="#2a1e0a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="52" r="4" fill="#2a1e0a"/><circle cx="64" cy="52" r="4" fill="#2a1e0a"/><path d="M34 58q-2 18 4 30q6-2 6-14" fill="#7ec8ff" stroke="#4fa8e8" stroke-width="2"/><path d="M66 58q2 18-4 30q-6-2-6-14" fill="#7ec8ff" stroke="#4fa8e8" stroke-width="2"/><path d="M40 74q10-9 20 0" stroke="#2a1e0a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="56" r="34" fill="#f7cf6b"/><path d="M28 48l16 5M72 48l-16 5" stroke="#2a1e0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="37" cy="55" r="3.5" fill="#2a1e0a"/><circle cx="63" cy="55" r="3.5" fill="#2a1e0a"/><path d="M40 74q10 8 20 0" stroke="#2a1e0a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M18 40q14-24 34-14l-8 14z" fill="#f7cf6b" stroke="#c99a2e" stroke-width="2"/><path d="M76 30q6 8 2 14" stroke="#7ec8ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
 ];
-var MEME_WORDS = ['差一点点～','这题有点 law 住你了','再翻一眼法条就懂','法槌先放一放～'];
+var MEME_WORDS = ['举牌了：差一点点～','呜呜，这题有点 law 住你了','别哭，再翻一眼法条就懂','扶额一下，法槌先放放～'];
 var lawFilter = 'all', mode = 'case', ci = 0, qi = 0, stars = 0, memeIdx = 0;
 try { stars = parseInt(localStorage.getItem('lawCourtStars')||'0',10)||0; } catch(e){}
 function saveStars(){ try{ localStorage.setItem('lawCourtStars', String(stars)); }catch(e){} }
@@ -215,9 +215,10 @@ function renderCase(){
   box.querySelectorAll('.verdicts button').forEach(function(b){ b.onclick=function(){
     var o=c.opts[+b.getAttribute('data-o')], r=document.getElementById('verdictResult');
     var cls=o.ok?'ok':'near', tag=o.ok?'⚖️ 判得漂亮 +1 颗星':'差一点点，看看依据';
-    if(o.ok){ stars++; saveStars(); paintStars(); ding(); } else { bonk(); }
+    var cimg='';
+    if(o.ok){ stars++; saveStars(); paintStars(); ding(); } else { bonk(); cimg='<div class="meme show">'+MEMES[memeIdx%MEMES.length]+'</div>'; memeIdx++; }
     r.className='result '+cls;
-    r.innerHTML='<div class="tag">'+tag+'</div><div class="law">'+esc(c.lawText)+'</div><div>'+esc(c.note)+'</div>';
+    r.innerHTML=cimg+'<div class="tag">'+(o.ok?tag:'😝 '+MEME_WORDS[(memeIdx-1)%MEME_WORDS.length])+'</div><div class="law">'+esc(c.lawText)+'</div><div>'+esc(c.note)+'</div>';
     r.appendChild(nextBtn(ci<list.length-1?'下一案 →':'再来一轮 ↻',function(){ ci=(ci+1)%list.length; renderCase(); window.scrollTo({top:0,behavior:'smooth'}); }));
   }; });
 }
